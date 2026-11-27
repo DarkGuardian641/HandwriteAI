@@ -1,0 +1,57 @@
+THE ARTISAN COFFEE ROASTING COMPENDIUM: THERMAL DYNAMICS, MAILLARD KINETICS, AND CUPPING SENSORY SCIENCE
+Laboratory Protocols, Thermocouple Telemetry Curves, and Sensory Evaluation Profiles
+
+==============================================================================
+
+
+[ TERROIR, AGRONOMY, AND POST-HARVEST BIOCHEMISTRY ]
+
+Specialty coffee quality begins in the volcanic highlands of the Global South. Lot ETH-YIRG-2026-NANO-04 originates in the steep, terraced escarpments of the Gedeo Zone in Yirgacheffe, Southern Nations Nationalities and Peoples Region of Ethiopia. Grown at extreme elevations between 2,050 and 2,220 meters above sea level by a cooperative of four hundred smallholder farmers, the indigenous heirloom varietals (predominantly Kurume, Dega, and Wolisho) mature under misty mountain cloud cover.
+
+High elevation exerts intense physiological pressure on the Coffea arabica tree. Lower atmospheric pressure and cool nocturnal temperatures decelerate cherry maturation, extending the ripening period to nine full months. This prolonged metabolic cycle promotes dense cellular tissue development and elevates concentrations of sucrose, citric acid, malic acid, and chlorogenic acids within the bean endosperm.
+
+Post-harvest processing for this micro-lot utilized a 72-hour extended anaerobic natural maceration. Whole, ripe cherries were sorted by flotation density and sealed inside airtight stainless steel fermentation tanks purged with food-grade carbon dioxide. The anaerobic environment suppresses acetic acid bacteria while encouraging lactic acid fermentation, breaking down mucilage sugars into complex ethyl esters and phenyl ethanol aromatics. Following tank maceration, cherries were dried on raised African drying beds for 24 days until internal moisture reached 10.4% with a water activity reading of 0.53 aW.
+
+
+[ DRUM ROASTER THERMODYNAMICS AND KINETIC PHASES ]
+
+Transforming green coffee into aromatic roasted beans requires precise manipulation of thermodynamic heat transfer: conductive heat from the rotating cast-iron drum, convective heat from superheated laminar airflow, and radiative heat from burner ceramics. This roast was executed on a Probat UG-15 drum roaster equipped with internal infrared bean thermocouples, exhaust air probes, and variable-frequency drum motor drives.
+
+The roast protocol began with a pre-charge soak. The drum was stabilized at 395°F (201°C) before charging 6.00 kilograms of sorted green coffee. Immediately upon charging, thermocouple telemetry shows the Turnaround Point (TP) at 1 minute 14 seconds at 184°F (84°C), where bean surface temperature equilibrates with ambient drum heat.
+
+Phase 1: The Drying Phase (Endothermic). From charge to 300°F (149°C), the beans absorb vast quantities of heat as internal free water evaporates. The bean color shifts from pale jade green to straw yellow. Maintaining an aggressive initial Rate of Rise (RoR) of 34°F per minute during this phase ensures even heat penetration into the dense cellular core without scorching the delicate outer cellulose chaff.
+
+
+[ THE MAILLARD CASCADE AND STRECKER DEGRADATION ]
+
+Phase 2: The Maillard Phase (Yellow to Brown Transition). Crossing 305°F (152°C) marks the inception of non-enzymatic browning. Amino acids (such as asparagine and proline) react with reducing monosaccharides (glucose and fructose) in a complex cascade of thousands of simultaneous chemical reactions known as the Maillard reaction. This produces hundreds of volatile furanones, pyrazines, and pyrroles responsible for roasted, nutty, and sweet bakery aromatics.
+
+Simultaneously, Strecker degradation breaks down dicarbonyl compounds and alpha-amino acids, generating volatile aldehydes and ketones that contribute stone-fruit, jasmine, and citrus top notes. Managing drum airflow during this phase is paramount: airflow is modulated from 40% to 65% to sweep out volatile smoke and particulate chaff, preventing acrid phenolics from condensing back onto the oily bean surface.
+
+Careful monitoring of the RoR curve is essential to avoid thermal stall. An RoR that plateaus or crashes during the Maillard phase will bake the coffee, destroying volatile organic acids and yielding a dull, flat, bread-like flavor profile devoid of origin brightness.
+
+
+[ FIRST CRACK ACOUSTICS AND DEVELOPMENT TIME RATIO (DTR) ]
+
+Phase 3: The Exothermic Transition and First Crack. At 8 minutes 38 seconds and 392°F (200°C), internal steam and carbon dioxide pressure inside the bean cell walls exceed the structural tensile strength of the cellulose matrix. The beans undergo a violent acoustic fracture known as First Crack.
+
+At this threshold, the roast switches momentarily from endothermic to exothermic, as heat trapped inside the expanding bean cores is rapidly released. Burner gas pressure must be proactively reduced thirty seconds prior to First Crack to prevent an uncontrolled thermal runaway that would scorch delicate sugars.
+
+Development Time Ratio (DTR) represents the percentage of total roast time elapsed between the start of First Crack and final bean drop. For this light, origin-focused filter roast profile, DTR was locked at exactly 14.8% (1 minute 28 seconds of development time). The roast was dropped into the cooling tray at 408°F (209°C). High-volume exhaust fans and sweeping mechanical agitators brought the bean batch to room temperature in under two minutes, freezing the thermal reactions instantly.
+
+
+[ SENSORY CUPPING PROTOCOL AND TASTING WHEEL PROFILING ]
+
+Evaluation followed the rigorous protocol of the Specialty Coffee Association (SCA). Twenty-four hours post-roast, five identical bowls of coffee were ground to a medium-coarse particle distribution (750 microns) using a Mahlkönig EK43 grinder. Water chemistry was verified at 125 ppm total dissolved solids (TDS) with a balanced calcium-to-magnesium ratio at 200°F (93°C).
+
+Dry Fragrance: A dazzling explosion of white florals—intense star jasmine and orange blossom—accompanied by sweet wild bergamot, candied Meyer lemon peel, and fresh elderflower.
+
+Wet Aroma: When water saturates the coffee crust, aromas deepen into warm clover honey, ripe yellow peach compote, and delicate Darjeeling black tea.
+
+Tasting Notes: The cup opens with a crystalline, effervescent malic and phosphoric acidity reminiscent of crisp green apples and pink Champagne. As the cup cools to 140°F, flavors transition into ripe nectarine, lavender syrup, and sweet honeydew melon. The mouthfeel is silk-smooth and tea-like, leaving a lingering finish of Earl Grey tea and candied lemon zest.
+
+Final Cupping Score: 90.75 / 100 points. A world-class exemplar of modern anaerobic Ethiopian specialty coffee, demonstrating that mastery of thermal physics elevates humble agriculture into an extraordinary sensory art.
+
+
+==============================================================================
+END OF COMPLETE DOCUMENT MANUSCRIPT — MULTI-PAGE EDITION

@@ -1,0 +1,175 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "HandwriteAI (CloudNotes AI) - S3 Storage, S3 Static Web Hosting, IAM, and Lambda Function URL",
+  "Parameters": {
+    "ProjectPrefix": {
+      "Type": "String",
+      "Default": "handwriteai",
+      "Description": "Unique prefix for all AWS resources"
+    }
+  },
+  "Resources": {
+    "StorageBucket": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "BucketName": { "Fn::Sub": "${ProjectPrefix}-storage-${AWS::AccountId}" },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        },
+        "CorsConfiguration": {
+          "CorsRules": [
+            {
+              "AllowedHeaders": ["*"],
+              "AllowedMethods": ["GET", "PUT", "POST", "HEAD"],
+              "AllowedOrigins": ["*"],
+              "MaxAge": 3000
+            }
+          ]
+        },
+        "LifecycleConfiguration": {
+          "Rules": [
+            {
+              "Id": "ExpireOldTemporaryFiles",
+              "Status": "Enabled",
+              "ExpirationInDays": 3
+            }
+          ]
+        }
+      }
+    },
+    "FrontendBucket": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "BucketName": { "Fn::Sub": "${ProjectPrefix}-frontend-${AWS::AccountId}" },
+        "WebsiteConfiguration": {
+          "IndexDocument": "index.html",
+          "ErrorDocument": "index.html"
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": false,
+          "BlockPublicPolicy": false,
+          "IgnorePublicAcls": false,
+          "RestrictPublicBuckets": false
+        }
+      }
+    },
+    "FrontendBucketPolicy": {
+      "Type": "AWS::S3::BucketPolicy",
+      "Properties": {
+        "Bucket": { "Ref": "FrontendBucket" },
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "PublicReadForStaticWebsite",
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "s3:GetObject",
+              "Resource": { "Fn::Sub": "arn:aws:s3:::${FrontendBucket}/*" }
+            }
+          ]
+        }
+      }
+    },
+    "LambdaExecutionRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": { "Fn::Sub": "${ProjectPrefix}-lambda-role" },
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": { "Service": "lambda.amazonaws.com" },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "HandwriteAILambdaPolicy",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject",
+                    "s3:PutObject"
+                  ],
+                  "Resource": { "Fn::Sub": "arn:aws:s3:::${StorageBucket}/*" }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogGroup",
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": "arn:aws:logs:*:*:*"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "BackendFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": { "Fn::Sub": "${ProjectPrefix}-backend" },
+        "Runtime": "python3.11",
+        "Handler": "lambda_handler.lambda_handler",
+        "Role": { "Fn::GetAtt": ["LambdaExecutionRole", "Arn"] },
+        "Timeout": 60,
+        "MemorySize": 1024,
+        "Environment": {
+          "Variables": {
+            "S3_BUCKET_NAME": { "Ref": "StorageBucket" }
+          }
+        },
+        "Code": {
+          "ZipFile": "def lambda_handler(event, context):\n    return {'statusCode': 200, 'body': 'Initial placeholder'}"
+        }
+      }
+    },
+    "BackendFunctionUrl": {
+      "Type": "AWS::Lambda::Url",
+      "Properties": {
+        "TargetFunctionArn": { "Fn::GetAtt": ["BackendFunction", "Arn"] },
+        "AuthType": "NONE",
+        "Cors": {
+          "AllowOrigins": ["*"],
+          "AllowMethods": ["GET", "POST", "OPTIONS"],
+          "AllowHeaders": ["Content-Type", "Authorization"]
+        }
+      }
+    },
+    "FunctionUrlPermission": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": { "Ref": "BackendFunction" },
+        "Action": "lambda:InvokeFunctionUrl",
+        "Principal": "*",
+        "FunctionUrlAuthType": "NONE"
+      }
+    }
+  },
+  "Outputs": {
+    "StorageBucketName": {
+      "Description": "Private S3 Bucket for user uploads and outputs",
+      "Value": { "Ref": "StorageBucket" }
+    },
+    "FrontendWebsiteURL": {
+      "Description": "S3 Static Website Hosting URL for the React app",
+      "Value": { "Fn::GetAtt": ["FrontendBucket", "WebsiteURL"] }
+    },
+    "LambdaFunctionUrl": {
+      "Description": "AWS Lambda Function URL endpoint",
+      "Value": { "Fn::GetAtt": ["BackendFunctionUrl", "FunctionUrl"] }
+    }
+  }
+}

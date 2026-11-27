@@ -1,0 +1,15 @@
+{
+  "Rules": [
+    {
+      "ID": "DeleteAfter48Hours",
+      "Status": "Enabled",
+      "Filter": {},
+      "Expiration": {
+        "Days": 2
+      },
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 1
+      }
+    }
+  ]
+}

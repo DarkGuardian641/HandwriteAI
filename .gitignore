@@ -1,0 +1,32 @@
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment Variables & Secrets
+.env
+.env.local
+*.pem
+
+# Node.js / Frontend
+node_modules/
+dist/
+build/
+
+# Build & Deployment Artifacts
+*.zip
+package/
+.aws-sam/
+.serverless/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+~$*
+.vscode/*
+!.vscode/settings.json
