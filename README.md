@@ -1,4 +1,4 @@
-# HandwriteAI (CloudNotes AI)
+# HandwriteAI
 
 A serverless, cloud-first application demonstrating **Cloud Computing with AI** on AWS.
 
