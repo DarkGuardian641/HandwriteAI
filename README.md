@@ -10,8 +10,6 @@ Converts digital documents (PDF, DOCX, TXT) into realistic handwritten notebook 
 Your application is deployed and live 24/7 on AWS:
 👉 **[Open HandwriteAI Live Website](https://darkguardian641.github.io/HandwriteAI/)**
 
-*(You can also double-click [`Open_Live_Website.url`](Open_Live_Website.url) right in your project folder to open it instantly).*
-
 ---
 
 ## Architecture Overview
