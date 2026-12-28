@@ -52,7 +52,7 @@ goto finish
 :open_site
 echo.
 echo [*] Opening deployed AWS S3 website in your browser...
-start http://handwriteai-frontend-2026.s3-website.ap-south-1.amazonaws.com
+start https://darkguardian641.github.io/HandwriteAI/
 goto finish
 
 :clean_storage
