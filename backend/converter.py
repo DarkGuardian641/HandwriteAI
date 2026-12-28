@@ -122,8 +122,8 @@ def draw_lined_page(c: canvas.Canvas, width: float, height: float, line_spacing:
     Draw notebook-style ruled lines and a left red margin on the canvas.
     """
     c.saveState()
-    # Realistic ivory/notebook paper background
-    c.setFillColor(colors.HexColor("#FCFBF7"))
+    # Pure white notebook paper background
+    c.setFillColor(colors.HexColor("#FFFFFF"))
     c.rect(0, 0, width, height, fill=True, stroke=False)
 
     # Left vertical margin line (red/rose)
